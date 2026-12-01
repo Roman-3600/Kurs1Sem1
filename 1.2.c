@@ -1,12 +1,20 @@
 #include <stdio.h>
 #include <math.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 /**
  * @brief Считывает с клавиатуры значение с плавающей точкой
  * @return Считанное значение
  */
 double getDouble();
+
+/**
+ * @brief Проверяет, является ли число положительным
+ * @param value проверяемое значение
+ * @return true, если число строго больше нуля, иначе false
+ */
+bool isPositive(const double value);
 
 /**
  * @brief Вычисляет площадь грани куба
@@ -36,7 +44,7 @@ double volume(const double edge);
 int main()
 {
     const double edge = getDouble();
-    if (edge <= 0.0)
+    if (!isPositive(edge))
     {
         printf("Ошибка: длина ребра должна быть положительной.\n");
         return 1;
@@ -56,6 +64,11 @@ double getDouble()
         exit(1);
     }
     return val;
+}
+
+bool isPositive(const double value)
+{
+    return value > 0.0;
 }
 
 double faceArea(const double edge)
