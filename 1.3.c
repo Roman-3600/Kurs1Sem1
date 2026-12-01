@@ -1,11 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 /**
  * @brief Считывает с клавиатуры значение с плавающей точкой
  * @return Считанное значение
  */
 double getDouble();
+
+/**
+ * @brief Проверяет, является ли число положительным
+ * @param value проверяемое значение
+ * @return true, если число строго больше нуля, иначе false
+ */
+bool isPositive(const double value);
 
 /**
  * @brief Вычисляет силу тяжести, действующую на объект
@@ -31,9 +39,9 @@ int main()
 {
     const double m = getDouble();
     const double GRAVITY = 9.81;
-    if (m < 0)
+    if (!isPositive(m))
     {
-        printf("Ошибка: масса не может быть отрицательной.\n");
+        printf("Ошибка: масса должна быть положительной.\n");
         return 1;
     }
     printf("Сила тяжести: %.3f\n", gravityForce(m, GRAVITY));
@@ -50,6 +58,11 @@ double getDouble()
         exit(1);
     }
     return val;
+}
+
+bool isPositive(const double value)
+{
+    return value > 0.0;
 }
 
 double gravityForce(const double m, const double g)
