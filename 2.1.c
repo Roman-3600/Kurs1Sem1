@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
+#include <stdbool.h>
 
 /**
  * @brief Перечисление для выбора формулы вычисления
@@ -13,90 +14,105 @@ enum FormulaChoice {
 };
 
 /**
- * @brief Считывает входные данные
- * @param a Указатель на первый катет
- * @param b Указатель на второй катет
- * @param choice Указатель на выбор формулы
+ * @brief Считывает с клавиатуры значение с плавающей точкой
+ * @return Считанное значение
  */
-void input_data(double *a, double *b, int *choice);
+double getDouble();
 
 /**
- * @brief Проверяет область допустимых значений (ОДЗ)
- * @param a Длина первого катета
- * @param b Длина второго катета
+ * @brief Считывает с клавиатуры целое число
+ * @return Считанное значение
  */
-void check_odz(const double a, const double b);
+int getInt();
 
 /**
- * @brief Проверяет корректность выбранного пункта меню
- * @param choice Введенный пункт меню
+ * @brief Проверяет, является ли число положительным
+ * @param value проверяемое значение
+ * @return true, если число строго больше нуля, иначе false
  */
-void check_choice(const int choice);
+bool isPositive(const double value);
+
+/**
+ * @brief Проверяет корректность длин катетов прямоугольного треугольника
+ * @param a длина первого катета
+ * @param b длина второго катета
+ * @return true, если оба катета положительны, иначе false
+ */
+bool isValidLegs(const double a, const double b);
 
 /**
  * @brief Вычисляет периметр прямоугольного треугольника
- * @param a Длина первого катета
- * @param b Длина второго катета
+ * @param a длина первого катета
+ * @param b длина второго катета
  * @return Периметр прямоугольного треугольника
  */
-double calculate_perimeter(const double a, const double b);
+double perimeter(const double a, const double b);
 
 /**
  * @brief Вычисляет площадь прямоугольного треугольника
- * @param a Длина первого катета
- * @param b Длина второго катета
+ * @param a длина первого катета
+ * @param b длина второго катета
  * @return Площадь прямоугольного треугольника
  */
-double calculate_area(const double a, const double b);
+double area(const double a, const double b);
 
 /**
- * @brief Главная функция программы
+ * @brief Точка входа в программу
  * @return 0, если программа выполнена корректно, иначе не 0
  */
 int main(void) {
-    double a = 0.0;
-    double b = 0.0;
-    int choice_input = 0;
-    input_data(&a, &b, &choice_input);
-    check_odz(a, b);
-    check_choice(choice_input);
-    enum FormulaChoice choice = (enum FormulaChoice)choice_input;
-    if (choice == CHOICE_PERIMETER) {
-        double perimeter = calculate_perimeter(a, b);
-        printf("%.3lf\n", perimeter);
-    } else if (choice == CHOICE_AREA) {
-        double area = calculate_area(a, b);
-        printf("%.3lf\n", area);
+    const double a = getDouble();
+    const double b = getDouble();
+    const int choice_input = getInt();
+    if (!isValidLegs(a, b)) {
+        printf("Ошибка: длины катетов должны быть положительными.\n");
+        return 1;
+    }
+    const enum FormulaChoice choice = (enum FormulaChoice)choice_input;
+    switch (choice) {
+        case CHOICE_PERIMETER:
+            printf("%.3f\n", perimeter(a, b));
+            break;
+        case CHOICE_AREA:
+            printf("%.3f\n", area(a, b));
+            break;
+        default:
+            printf("Ошибка: некорректный выбор формулы.\n");
+            exit(1);
     }
     return 0;
 }
 
-void input_data(double *a, double *b, int *choice) {
-    if (scanf("%lf %lf %d", a, b, choice) != 3) {
-        printf("Error");
+double getDouble() {
+    double val = 0.0;
+    if (scanf("%lf", &val) != 1) {
+        printf("Ошибка: некорректный ввод данных.\n");
         exit(1);
     }
+    return val;
 }
 
-void check_odz(const double a, const double b) {
-    if (a <= 0.0 || b <= 0.0) {
-        printf("Error");
+int getInt() {
+    int val = 0;
+    if (scanf("%d", &val) != 1) {
+        printf("Ошибка: некорректный ввод данных.\n");
         exit(1);
     }
+    return val;
 }
 
-void check_choice(const int choice) {
-    if (choice != CHOICE_PERIMETER && choice != CHOICE_AREA) {
-        printf("Error");
-        exit(1);
-    }
+bool isPositive(const double value) {
+    return value > 0.0;
 }
 
-double calculate_perimeter(const double a, const double b) {
+bool isValidLegs(const double a, const double b) {
+    return isPositive(a) && isPositive(b);
+}
+
+double perimeter(const double a, const double b) {
     return a + b + sqrt(pow(a, 2) + pow(b, 2));
 }
 
-double calculate_area(const double a, const double b) {
+double area(const double a, const double b) {
     return (a * b) / 2.0;
 }
-
