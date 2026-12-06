@@ -3,10 +3,10 @@
 #include <math.h>
 
 /**
- * @brief Считывает входные данные
- * @param x Указатель на переменную для хранения значения x
+ * @brief Считывает с клавиатуры значение с плавающей точкой
+ * @return Считанное значение
  */
-void input_data(double *x);
+double getDouble();
 
 /**
  * @brief Вычисляет значение функции y(x)
@@ -21,28 +21,28 @@ double calculate_y(const double x, const double a);
  * @return 0, если программа выполнена корректно, иначе не 0
  */
 int main(void) {
-    double x = 0.0;
+    const double x = getDouble();
     const double a = 2.0;
-    input_data(&x);
-    double y = calculate_y(x, a);
-    printf("%.3lf\n", y);
+    const double y = calculate_y(x, a);
+    printf("%.3f\n", y);
     return 0;
 }
 
-void input_data(double *x) {
-    if (scanf("%lf", x) != 1) {
-        printf("Error");
+double getDouble() {
+    double val = 0.0;
+    if (scanf("%lf", &val) != 1) {
+        printf("Ошибка: некорректный ввод данных.\n");
         exit(1);
     }
+    return val;
 }
 
 double calculate_y(const double x, const double a) {
     if (x < 1.0) {
         return 1.0;
-    } else if (x >= 1.0 && x <= 2.0) {
+    } else if (x <= 2.0) {
         return a * pow(x, 2 * log(x));
     } else {
         return exp(a * x) * cos(x);
     }
 }
-
