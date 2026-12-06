@@ -1,19 +1,21 @@
 // Программа А
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <math.h>
 
 /**
- * @brief Считывает значение n
- * @param n Указатель на переменную для хранения n
+ * @brief Считывает с клавиатуры целое число
+ * @return Считанное значение
  */
-void input_data(int *n);
+int getInt();
 
 /**
- * @brief Проверяет область допустимых значений (ОДЗ)
- * @param n Верхняя граница суммы
+ * @brief Проверяет, является ли число неотрицательным
+ * @param value проверяемое значение
+ * @return true, если число больше либо равно нулю, иначе false
  */
-void check_odz(const int n);
+bool isNonNegative(const int value);
 
 /**
  * @brief Вычисляет сумму n членов ряда
@@ -27,26 +29,27 @@ double calculate_sum(const int n);
  * @return 0, если программа выполнена корректно, иначе не 0
  */
 int main(void) {
-    int n = 0;
-    input_data(&n);
-    check_odz(n);
-    double sum = calculate_sum(n);
-    printf("%.6lf\n", sum);
+    const int n = getInt();
+    if (!isNonNegative(n)) {
+        printf("Error");
+        return 1;
+    }
+    const double sum = calculate_sum(n);
+    printf("%.6f\n", sum);
     return 0;
 }
 
-void input_data(int *n) {
-    if (scanf("%d", n) != 1) {
-        printf("Error");
+int getInt() {
+    int val = 0;
+    if (scanf("%d", &val) != 1) {
+        printf("Ошибка: некорректный ввод данных.\n");
         exit(1);
     }
+    return val;
 }
 
-void check_odz(const int n) {
-    if (n < 0) {
-        printf("Error");
-        exit(1);
-    }
+bool isNonNegative(const int value) {
+    return value >= 0;
 }
 
 double calculate_sum(const int n) {
@@ -63,19 +66,21 @@ double calculate_sum(const int n) {
 // Программа Б
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <math.h>
 
 /**
- * @brief Считывает значение точности e
- * @param e Указатель на переменную для хранения e
+ * @brief Считывает с клавиатуры значение с плавающей точкой
+ * @return Считанное значение
  */
-void input_data(double *e);
+double getDouble();
 
 /**
- * @brief Проверяет область допустимых значений (ОДЗ)
- * @param e Точность вычислений
+ * @brief Проверяет, является ли число положительным
+ * @param value проверяемое значение
+ * @return true, если число строго больше нуля, иначе false
  */
-void check_odz(const double e);
+bool isPositive(const double value);
 
 /**
  * @brief Вычисляет сумму членов ряда, по модулю больших либо равных e
@@ -89,26 +94,27 @@ double calculate_sum(const double e);
  * @return 0, если программа выполнена корректно, иначе не 0
  */
 int main(void) {
-    double e = 0.0;
-    input_data(&e);
-    check_odz(e);
-    double sum = calculate_sum(e);
-    printf("%.6lf\n", sum);
+    const double e = getDouble();
+    if (!isPositive(e)) {
+        printf("Error");
+        return 1;
+    }
+    const double sum = calculate_sum(e);
+    printf("%.6f\n", sum);
     return 0;
 }
 
-void input_data(double *e) {
-    if (scanf("%lf", e) != 1) {
-        printf("Error");
+double getDouble() {
+    double val = 0.0;
+    if (scanf("%lf", &val) != 1) {
+        printf("Ошибка: некорректный ввод данных.\n");
         exit(1);
     }
+    return val;
 }
 
-void check_odz(const double e) {
-    if (e <= 0.0) {
-        printf("Error");
-        exit(1);
-    }
+bool isPositive(const double value) {
+    return value > 0.0;
 }
 
 double calculate_sum(const double e) {
@@ -122,4 +128,3 @@ double calculate_sum(const double e) {
     }
     return sum;
 }
-
