@@ -1,25 +1,31 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+#include <math.h>
 
 /**
- * @brief Считывает входные данные
- * @param x Указатель на сторону x кирпича
- * @param y Указатель на сторону y кирпича
- * @param z Указатель на сторону z кирпича
- * @param r Указатель на сторону r отверстия
- * @param s Указатель на сторону s отверстия
+ * @brief Считывает с клавиатуры значение с плавающей точкой
+ * @return Считанное значение
  */
-void input_data(double *x, double *y, double *z, double *r, double *s);
+double getDouble();
 
 /**
- * @brief Проверяет область допустимых значений (ОДЗ)
+ * @brief Проверяет, является ли число положительным
+ * @param value проверяемое значение
+ * @return true, если число строго больше нуля, иначе false
+ */
+bool isPositive(const double value);
+
+/**
+ * @brief Проверяет корректность размеров кирпича и отверстия
  * @param x Сторона x кирпича
  * @param y Сторона y кирпича
  * @param z Сторона z кирпича
  * @param r Сторона r отверстия
  * @param s Сторона s отверстия
+ * @return true, если все размеры положительны, иначе false
  */
-void check_odz(const double x, const double y, const double z, const double r, const double s);
+bool isValidSizes(const double x, const double y, const double z, const double r, const double s);
 
 /**
  * @brief Проверяет, пройдет ли кирпич сквозь отверстие
@@ -28,51 +34,50 @@ void check_odz(const double x, const double y, const double z, const double r, c
  * @param z Сторона z кирпича
  * @param r Сторона r отверстия
  * @param s Сторона s отверстия
- * @return 1, если кирпич пройдет, и 0, если не пройдет
+ * @return true, если кирпич пройдет, иначе false
  */
-int check_fit(const double x, const double y, const double z, const double r, const double s);
+bool checkFit(const double x, const double y, const double z, const double r, const double s);
 
 /**
  * @brief Главная функция программы
  * @return 0, если программа выполнена корректно, иначе не 0
  */
 int main(void) {
-    double x = 0.0;
-    double y = 0.0;
-    double z = 0.0;
-    double r = 0.0;
-    double s = 0.0;
-    input_data(&x, &y, &z, &r, &s);
-    check_odz(x, y, z, r, s);
-    int result = check_fit(x, y, z, r, s);
+    const double x = getDouble();
+    const double y = getDouble();
+    const double z = getDouble();
+    const double r = getDouble();
+    const double s = getDouble();
+    if (!isValidSizes(x, y, z, r, s)) {
+        printf("Error");
+        return 1;
+    }
+    const bool result = checkFit(x, y, z, r, s);
     printf("%d\n", result);
     return 0;
 }
 
-void input_data(double *x, double *y, double *z, double *r, double *s) {
-    if (scanf("%lf %lf %lf %lf %lf", x, y, z, r, s) != 5) {
-        printf("Error");
+double getDouble() {
+    double val = 0.0;
+    if (scanf("%lf", &val) != 1) {
+        printf("Ошибка: некорректный ввод данных.\n");
         exit(1);
     }
+    return val;
 }
 
-void check_odz(const double x, const double y, const double z, const double r, const double s) {
-    if (x <= 0.0 || y <= 0.0 || z <= 0.0 || r <= 0.0 || s <= 0.0) {
-        printf("Error");
-        exit(1);
-    }
+bool isPositive(const double value) {
+    return value > 0.0;
 }
 
-int check_fit(const double x, const double y, const double z, const double r, const double s) {
-    if ((x <= r && y <= s) || (x <= s && y <= r)) {
-        return 1;
-    }
-    if ((x <= r && z <= s) || (x <= s && z <= r)) {
-        return 1;
-    }
-    if ((y <= r && z <= s) || (y <= s && z <= r)) {
-        return 1;
-    }
-    return 0;
+bool isValidSizes(const double x, const double y, const double z, const double r, const double s) {
+    return isPositive(x) && isPositive(y) && isPositive(z) && isPositive(r) && isPositive(s);
 }
 
+bool checkFit(const double x, const double y, const double z, const double r, const double s) {
+    const double rmin = fmin(r, s);
+    const double rmax = fmax(r, s);
+    return (fmax(x, y) <= rmax && fmin(x, y) <= rmin)
+        || (fmax(x, z) <= rmax && fmin(x, z) <= rmin)
+        || (fmax(y, z) <= rmax && fmin(y, z) <= rmin);
+}
