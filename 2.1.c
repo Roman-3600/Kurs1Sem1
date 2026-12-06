@@ -78,7 +78,7 @@ int main(void) {
             break;
         default:
             printf("Ошибка: некорректный выбор формулы.\n");
-            exit(1);
+            return 1;
     }
     return 0;
 }
