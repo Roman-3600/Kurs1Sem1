@@ -57,9 +57,8 @@ double calculate_s(const double x, const double eps) {
 
 void tabulate(const double a, const double b, const double h, const double eps) {
     for (double x = a; x <= b + 1e-6; x += h) {
-        double y = calculate_y(x);
-        double s = calculate_s(x, eps);
-        printf("%.2lf %.5lf %.5lf\n", x, y, s);
+        const double y = calculate_y(x);
+        const double s = calculate_s(x, eps);
+        printf("%.2f %.5f %.5f\n", x, y, s);
     }
 }
-
