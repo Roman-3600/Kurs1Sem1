@@ -1,7 +1,21 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 #include <math.h>
 #include <float.h>
+
+/**
+- @brief Считывает с клавиатуры значение с плавающей точкой
+- @return Считанное значение
+ */
+double getDouble();
+
+/**
+- @brief Проверяет, является ли число положительным
+- @param value Проверяемое значение
+- @return true, если число строго больше нуля, иначе false
+ */
+bool isPositive(const double value);
 
 /**
 - @brief Вычисляет точное значение функции y(x) = e^x
@@ -32,12 +46,29 @@ void tabulate(const double a, const double b, const double h, const double eps);
 - @return 0, если программа выполнена корректно, иначе не 0
  */
 int main(void) {
-    const double a = 1.0;
-    const double b = 2.0;
-    const double h = 0.1;
-    const double eps = 1e-4;
+    const double a = getDouble();
+    const double b = getDouble();
+    const double h = getDouble();
+    const double eps = getDouble();
+    if (!isPositive(h) || !isPositive(eps) || a > b || eps < DBL_EPSILON) {
+        printf("Error");
+        return 1;
+    }
     tabulate(a, b, h, eps);
     return 0;
+}
+
+double getDouble() {
+    double val = 0.0;
+    if (scanf("%lf", &val) != 1) {
+        printf("Ошибка: некорректный ввод данных.\n");
+        exit(1);
+    }
+    return val;
+}
+
+bool isPositive(const double value) {
+    return value > 0.0;
 }
 
 double calculate_y(const double x) {
