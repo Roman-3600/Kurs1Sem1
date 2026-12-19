@@ -1,32 +1,30 @@
-// Программа А
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
-#include <math.h>
 
 /**
- * @brief Считывает с клавиатуры целое число
- * @return Считанное значение
+- @brief Считывает с клавиатуры целое число
+- @return Считанное значение
  */
 int getInt();
 
 /**
- * @brief Проверяет, является ли число неотрицательным
- * @param value проверяемое значение
- * @return true, если число больше либо равно нулю, иначе false
+- @brief Проверяет, является ли число неотрицательным
+- @param value проверяемое значение
+- @return true, если число больше либо равно нулю, иначе false
  */
 bool isNonNegative(const int value);
 
 /**
- * @brief Вычисляет сумму n членов ряда
- * @param n Верхняя граница суммы
- * @return Сумма ряда
+- @brief Вычисляет сумму n членов ряда
+- @param n Верхняя граница суммы
+- @return Сумма ряда
  */
 double calculate_sum(const int n);
 
 /**
- * @brief Главная функция программы
- * @return 0, если программа выполнена корректно, иначе не 0
+- @brief Главная функция программы
+- @return 0, если программа выполнена корректно, иначе не 0
  */
 int main(void) {
     const int n = getInt();
@@ -62,40 +60,39 @@ double calculate_sum(const int n) {
     return sum;
 }
 
-
-// Программа Б
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
 #include <math.h>
+#include <float.h>
 
 /**
- * @brief Считывает с клавиатуры значение с плавающей точкой
- * @return Считанное значение
+- @brief Считывает с клавиатуры значение с плавающей точкой
+- @return Считанное значение
  */
 double getDouble();
 
 /**
- * @brief Проверяет, является ли число положительным
- * @param value проверяемое значение
- * @return true, если число строго больше нуля, иначе false
+- @brief Проверяет, является ли число положительным
+- @param value проверяемое значение
+- @return true, если число строго больше нуля, иначе false
  */
 bool isPositive(const double value);
 
 /**
- * @brief Вычисляет сумму членов ряда, по модулю больших либо равных e
- * @param e Точность вычислений
- * @return Сумма ряда
+- @brief Вычисляет сумму членов ряда, по модулю больших либо равных e
+- @param e Точность вычислений
+- @return Сумма ряда
  */
 double calculate_sum(const double e);
 
 /**
- * @brief Главная функция программы
- * @return 0, если программа выполнена корректно, иначе не 0
+- @brief Главная функция программы
+- @return 0, если программа выполнена корректно, иначе не 0
  */
 int main(void) {
     const double e = getDouble();
-    if (!isPositive(e)) {
+    if (!isPositive(e) || e < DBL_EPSILON) {
         printf("Error");
         return 1;
     }
