@@ -2,47 +2,48 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <math.h>
+#include <float.h>
 
 /**
- * @brief Считывает с клавиатуры значение с плавающей точкой
- * @return Считанное значение
+- @brief Считывает с клавиатуры значение с плавающей точкой
+- @return Считанное значение
  */
 double getDouble();
 
 /**
- * @brief Проверяет, является ли число положительным
- * @param value проверяемое значение
- * @return true, если число строго больше нуля, иначе false
+- @brief Проверяет, является ли число положительным
+- @param value проверяемое значение
+- @return true, если число строго больше нуля, иначе false
  */
 bool isPositive(const double value);
 
 /**
- * @brief Проверяет корректность параметров табулирования
- * @param x_start Начало интервала
- * @param x_end Конец интервала
- * @param dx Шаг табулирования
- * @return true, если шаг положителен и начало не больше конца, иначе false
+- @brief Проверяет корректность параметров табулирования
+- @param x_start Начало интервала
+- @param x_end Конец интервала
+- @param dx Шаг табулирования
+- @return true, если шаг положителен и начало не больше конца, иначе false
  */
 bool isValidParams(const double x_start, const double x_end, const double dx);
 
 /**
- * @brief Вычисляет значение функции y(x)
- * @param x Значение аргумента x
- * @return Значение функции y
+- @brief Вычисляет значение функции y(x)
+- @param x Значение аргумента x
+- @return Значение функции y
  */
 double calculate_y(const double x);
 
 /**
- * @brief Табулирует функцию на заданном интервале и выводит результаты
- * @param x_start Начало интервала
- * @param x_end Конец интервала
- * @param dx Шаг табулирования
+- @brief Табулирует функцию на заданном интервале и выводит результаты
+- @param x_start Начало интервала
+- @param x_end Конец интервала
+- @param dx Шаг табулирования
  */
 void tabulate_function(const double x_start, const double x_end, const double dx);
 
 /**
- * @brief Главная функция программы
- * @return 0, если программа выполнена корректно, иначе не 0
+- @brief Главная функция программы
+- @return 0, если программа выполнена корректно, иначе не 0
  */
 int main(void) {
     const double x_start = getDouble();
@@ -78,7 +79,7 @@ double calculate_y(const double x) {
 }
 
 void tabulate_function(const double x_start, const double x_end, const double dx) {
-    for (double x = x_start; x <= x_end + 1e-6; x += dx) {
+    for (double x = x_start; x <= x_end + DBL_EPSILON; x += dx) {
         const double y = calculate_y(x);
         printf("%.3f %.3f\n", x, y);
     }
